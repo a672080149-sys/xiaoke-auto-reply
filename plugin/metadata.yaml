@@ -1,0 +1,8 @@
+name: astrbot_plugin_gpt_draw
+display_name: GPT 网页画图
+desc: 调用同机黑塔BOT 的生图 API（GPT 网页多账号池，失败自动重试，额度用完自动换号）
+help: "指令：/画 <画面描述>（别名 /画图 /draw）；也可在聊天中直接让 AI 画图（LLM 工具 draw_image）。"
+version: 1.0.0
+author: ct
+repo: ""
+astrbot_version: ">=4.11.0"

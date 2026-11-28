@@ -1,0 +1,90 @@
+{
+  "api_base": {
+    "description": "生图接口地址",
+    "type": "string",
+    "hint": "黑塔BOT 的本机生图 API（OpenAI 兼容）",
+    "default": "http://127.0.0.1:8897/v1"
+  },
+  "api_key": {
+    "description": "接口令牌",
+    "type": "string",
+    "hint": "留空则自动读取 ~/miaomiao-bot/config_weflow.json 里的 image_api_token",
+    "default": ""
+  },
+  "model": {
+    "description": "画图通道",
+    "type": "string",
+    "hint": "gpt-image-web=GPT 网页（多账号，失败自动重试/换号）；grok-web=Grok 网页；auto=竞速；其它值=跟随黑塔BOT 控制台当前通道",
+    "options": [
+      "gpt-image-web",
+      "grok-web",
+      "auto",
+      "follow"
+    ],
+    "default": "gpt-image-web"
+  },
+  "timeout": {
+    "description": "最长等待（秒）",
+    "type": "int",
+    "hint": "包含排队时间；微信那边正在画图时会排队等",
+    "default": 660
+  },
+  "enable_llm_tool": {
+    "description": "允许大模型在聊天中自动调用画图",
+    "type": "bool",
+    "default": true
+  },
+  "show_source": {
+    "description": "图片后附上出图来源",
+    "type": "bool",
+    "default": true
+  },
+  "ai_girls_style": {
+    "description": "画 AI 娘时套用标准设定",
+    "type": "bool",
+    "default": true,
+    "hint": "提到 Claude娘/小克、ChatGPT娘、DeepSeek娘等时，自动加上 AI-Fanworks（AI-Girls-and-Chibis）的画风和角色设定；说 Q版/chibi 用 Q 版"
+  },
+  "enable_photo": {
+    "description": "拍照（自拍/吃了什么/在做什么）",
+    "type": "bool",
+    "default": true,
+    "hint": "问小克要自拍、问今天吃了什么、让她拍下在做什么时，直接出一张“照片”，只说稍等在拍了；失败说相机坏了"
+  },
+  "enable_sticker_draw": {
+    "description": "自己画表情包",
+    "type": "bool",
+    "default": true,
+    "hint": "大模型回复后按概率自己画一张表情包（随机正常 / Q 版），画不出来就不发"
+  },
+  "sticker_draw_chance": {
+    "description": "自己画表情包的概率",
+    "type": "float",
+    "default": 0.15,
+    "hint": "每条短回复后触发的概率（0~1）"
+  },
+  "sticker_chibi_ratio": {
+    "description": "Q 版比例",
+    "type": "float",
+    "default": 0.5,
+    "hint": "自己画的表情包里 Q 版占多少（0~1），其余是正常画法"
+  },
+  "sticker_min_gap": {
+    "description": "同一会话两次自画表情的最短间隔（秒）",
+    "type": "int",
+    "default": 600
+  },
+  "meal_target": {
+    "description": "饭点发图的会话",
+    "type": "string",
+    "default": "napcat:GroupMessage:<你的QQ群号>",
+    "hint": "默认QQ 群。开关：管理员私聊小克「饭点开 / 饭点关 / 饭点状态」"
+  },
+  "comment_provider_id": {
+    "description": "饭点/出门/拍照解说用的模型",
+    "type": "string",
+    "default": "",
+    "_special": "select_provider",
+    "hint": "留空跟随聊天主模型；控制台 8899「模型」页可改"
+  }
+}
